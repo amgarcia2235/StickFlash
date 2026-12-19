@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>StickFlash</AssemblyName>
+    <RootNamespace>StickFlash.App</RootNamespace>
+    <StartupObject>StickFlash.App.Program</StartupObject>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Version>0.3.0</Version>
+    <Product>StickFlash</Product>
+    <!-- System.Windows.Forms is not used; keep Clipboard/Application from WPF unambiguous. -->
+    <UseWindowsForms>false</UseWindowsForms>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- WPF's implicit usings leave out System.IO (it has its own Path shape); nothing here uses the shape. -->
+    <Using Include="System.IO" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\StickFlash.Core\StickFlash.Core.csproj" />
+  </ItemGroup>
+
+</Project>

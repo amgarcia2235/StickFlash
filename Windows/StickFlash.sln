@@ -1,0 +1,37 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "StickFlash.Core", "src\StickFlash.Core\StickFlash.Core.csproj", "{6B0E7C11-2C4A-4A55-9E0E-0A1D3C5B7F01}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "StickFlash.App", "src\StickFlash.App\StickFlash.App.csproj", "{6B0E7C11-2C4A-4A55-9E0E-0A1D3C5B7F02}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "StickFlash.Cli", "src\StickFlash.Cli\StickFlash.Cli.csproj", "{6B0E7C11-2C4A-4A55-9E0E-0A1D3C5B7F03}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "StickFlash.Core.Tests", "tests\StickFlash.Core.Tests\StickFlash.Core.Tests.csproj", "{6B0E7C11-2C4A-4A55-9E0E-0A1D3C5B7F04}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{6B0E7C11-2C4A-4A55-9E0E-0A1D3C5B7F01}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6B0E7C11-2C4A-4A55-9E0E-0A1D3C5B7F01}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6B0E7C11-2C4A-4A55-9E0E-0A1D3C5B7F01}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6B0E7C11-2C4A-4A55-9E0E-0A1D3C5B7F01}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6B0E7C11-2C4A-4A55-9E0E-0A1D3C5B7F02}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6B0E7C11-2C4A-4A55-9E0E-0A1D3C5B7F02}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6B0E7C11-2C4A-4A55-9E0E-0A1D3C5B7F02}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6B0E7C11-2C4A-4A55-9E0E-0A1D3C5B7F02}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6B0E7C11-2C4A-4A55-9E0E-0A1D3C5B7F03}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6B0E7C11-2C4A-4A55-9E0E-0A1D3C5B7F03}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6B0E7C11-2C4A-4A55-9E0E-0A1D3C5B7F03}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6B0E7C11-2C4A-4A55-9E0E-0A1D3C5B7F03}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6B0E7C11-2C4A-4A55-9E0E-0A1D3C5B7F04}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6B0E7C11-2C4A-4A55-9E0E-0A1D3C5B7F04}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6B0E7C11-2C4A-4A55-9E0E-0A1D3C5B7F04}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6B0E7C11-2C4A-4A55-9E0E-0A1D3C5B7F04}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

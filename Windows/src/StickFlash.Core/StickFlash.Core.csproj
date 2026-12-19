@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>StickFlash.Core</RootNamespace>
+    <!-- The Windows disk code is guarded at runtime; the rest runs anywhere, so the tests also run on a Mac. -->
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Reads and edits the FAT32 partition (long file names included) inside the NY1 image when building the boot template. -->
+    <PackageReference Include="LTRData.DiscUtils.Fat" Version="1.*" />
+    <!-- MSFT_Disk (bus type, boot/system flags) for listing USB sticks. -->
+    <PackageReference Include="System.Management" Version="10.*" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="StickFlash.Core.Tests" />
+  </ItemGroup>
+
+</Project>

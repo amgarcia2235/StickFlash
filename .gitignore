@@ -1,0 +1,15 @@
+# Build output
+bin/
+obj/
+build/
+.build/
+DerivedData/
+# Windows/build.ps1 output; StickFlash.exe is over GitHub's 100 MB file limit
+Windows/dist/
+
+# Images and packages
+*.iso
+*.img
+*.zip
+
+.DS_Store
