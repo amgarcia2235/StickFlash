@@ -11,8 +11,6 @@ sealed class LibraryModel
     /// <summary>Anything changed: views redraw.</summary>
     public event Action? Changed;
     public event Action<string>? Error;
-    /// <summary>Open the Make Stick window, optionally for one board or with a stick type already picked.</summary>
-    public event Action<string?, StickMode?>? MakeStickRequested;
 
     public string Root { get; private set; }
     public List<ScanResult> Results { get; private set; } = new();
@@ -24,6 +22,10 @@ sealed class LibraryModel
     public HashSet<string> Dirty { get; } = new();
     /// <summary>Versions whose BIOS image isn't in the folder, as of the last scan or edit.</summary>
     readonly HashSet<string> _missing = new();
+    /// <summary>Boards with a maker's step before flashing: their corner shows "!" instead of "i".</summary>
+    public HashSet<string> ReadFirst { get; } = new();
+    /// <summary>Goes up after every scan and edit, so the stick plan knows to be worked out again.</summary>
+    public int Generation { get; private set; }
 
     public bool AllowDiskImages
     {
@@ -84,6 +86,7 @@ sealed class LibraryModel
             Results = found;
             Dirty.Clear();
             _missing.Clear();
+            ReadFirst.Clear();
             found.ForEach(CheckFiles);
             if (Selection is { } s && !found.Any(r => r.Id == s)) Selection = null;
         }
@@ -94,6 +97,7 @@ sealed class LibraryModel
         }
         IsScanning = false;
         HasScanned = true;
+        Generation++;
         Notify();
     }
 
@@ -108,6 +112,8 @@ sealed class LibraryModel
 
     public void CheckFiles(ScanResult result)
     {
+        var steps = result.Catalog.Bios.Any(e => VendorSteps.Read(Fs.Join(result.Folder, e.Path), Array.Empty<string>()).Before.Count > 0);
+        if (steps) ReadFirst.Add(result.Id); else ReadFirst.Remove(result.Id);
         foreach (var e in result.Catalog.Bios)
             if (e.ImageMissing(result.Folder)) _missing.Add(Key(result, e.Version)); else _missing.Remove(Key(result, e.Version));
     }
@@ -126,6 +132,7 @@ sealed class LibraryModel
         r.Catalog = catalog;
         Dirty.Add(id);
         CheckFiles(r);
+        Generation++;
         Notify();
     }
 
@@ -156,6 +163,4 @@ sealed class LibraryModel
         }
         catch { }
     }
-
-    public void MakeStick(string? id = null, StickMode? mode = null) => MakeStickRequested?.Invoke(id, mode);
 }

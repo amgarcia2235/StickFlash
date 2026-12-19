@@ -18,6 +18,8 @@
 
   <ItemGroup>
     <InternalsVisibleTo Include="StickFlash.Core.Tests" />
+    <!-- The app shows the same "needs the BMC login" and "lacks Gigabyte's tool" notes the planner uses. -->
+    <InternalsVisibleTo Include="StickFlash" />
   </ItemGroup>
 
 </Project>

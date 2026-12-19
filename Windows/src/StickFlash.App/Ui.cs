@@ -8,26 +8,38 @@ using StickFlash.Core;
 
 namespace StickFlash.App;
 
-/// <summary>Colors and fonts. Light theme, Windows 11 accent blue.</summary>
+/// <summary>Colors and fonts: the Mac app's workbench. An anti-static mat in dark blue, with the yellow of
+/// anti-static warning labels for the one thing to press next (Mac: Style.swift).</summary>
 static class Theme
 {
-    public static readonly Color AccentColor = Color.FromRgb(0x00, 0x67, 0xC0);
-    public static readonly Brush Accent = Solid(AccentColor);
-    public static readonly Brush Primary = Solid(Color.FromRgb(0x1B, 0x1B, 0x1B));
-    public static readonly Brush Secondary = Solid(Color.FromRgb(0x5F, 0x5F, 0x5F));
-    public static readonly Brush Tertiary = Solid(Color.FromRgb(0x8E, 0x8E, 0x8E));
-    public static readonly Brush WindowBg = Solid(Color.FromRgb(0xF3, 0xF3, 0xF3));
-    public static readonly Brush SidebarBg = Solid(Color.FromRgb(0xEB, 0xEB, 0xEB));
-    public static readonly Brush CardBg = Solid(Colors.White);
-    public static readonly Brush Separator = Solid(Color.FromRgb(0xDD, 0xDD, 0xDD));
-    public static readonly Brush Green = Solid(Color.FromRgb(0x10, 0x7C, 0x10));
-    public static readonly Brush Red = Solid(Color.FromRgb(0xC4, 0x2B, 0x1C));
-    public static readonly Brush Orange = Solid(Color.FromRgb(0xCA, 0x6A, 0x00));
-    public static readonly Brush Purple = Solid(Color.FromRgb(0x87, 0x4E, 0xD8));
-    public static readonly Brush Teal = Solid(Color.FromRgb(0x00, 0x83, 0x8F));
-    public static readonly Brush Brown = Solid(Color.FromRgb(0x8B, 0x5E, 0x3C));
-    public static readonly Brush Indigo = Solid(Color.FromRgb(0x4F, 0x46, 0xE5));
-    public static readonly Brush Yellow = Solid(Color.FromRgb(0xD9, 0xA4, 0x00));
+    public static readonly Color MatColor = Color.FromRgb(23, 64, 92);        // Mac: Color.mat (0.09, 0.25, 0.36)
+    public static readonly Color MatDeepColor = Color.FromRgb(13, 38, 56);    // Mac: Color.matDeep (0.05, 0.15, 0.22)
+    public static readonly Color EsdColor = Color.FromRgb(255, 204, 51);      // Mac: Color.esd (1.0, 0.80, 0.20)
+    public static readonly Color AlarmColor = Color.FromRgb(255, 122, 107);   // Mac: Color.alarm (1.0, 0.48, 0.42)
+    public static readonly Brush Mat = Solid(MatColor);
+    public static readonly Brush MatDeep = Solid(MatDeepColor);
+    public static readonly Brush Esd = Solid(EsdColor);
+    public static readonly Brush Alarm = Solid(AlarmColor);
+    /// <summary>Mac: Color.dim, white at 74%.</summary>
+    public static readonly Brush Dim = Solid(Color.FromArgb(189, 255, 255, 255));
+
+    public static readonly Color AccentColor = EsdColor;
+    public static readonly Brush Accent = Esd;
+    public static readonly Brush Primary = Solid(Colors.White);
+    public static readonly Brush Secondary = Dim;
+    public static readonly Brush Tertiary = Solid(Color.FromArgb(128, 255, 255, 255));
+    public static readonly Brush WindowBg = MatDeep;
+    public static readonly Brush SidebarBg = Mat;
+    public static readonly Brush CardBg = Solid(Color.FromRgb(22, 50, 70));
+    public static readonly Brush Separator = Solid(Color.FromArgb(56, 255, 255, 255));
+    public static readonly Brush Green = Solid(Color.FromRgb(126, 214, 126));
+    public static readonly Brush Red = Alarm;
+    public static readonly Brush Orange = Solid(Color.FromRgb(255, 179, 71));
+    public static readonly Brush Purple = Solid(Color.FromRgb(195, 163, 255));
+    public static readonly Brush Teal = Solid(Color.FromRgb(79, 209, 197));
+    public static readonly Brush Brown = Solid(Color.FromRgb(217, 160, 102));
+    public static readonly Brush Indigo = Solid(Color.FromRgb(165, 180, 252));
+    public static readonly Brush Yellow = Esd;
 
     public static readonly FontFamily Icons = new("Segoe Fluent Icons, Segoe MDL2 Assets");
     public static readonly FontFamily Mono = new("Cascadia Mono, Consolas");
@@ -52,7 +64,7 @@ static class G
         Shield = "", Settings = "", Terminal = "", Chip = "", Server = "", Wrench = "",
         Document = "", Spinner = "", Chevron = "", BoxOn = "", BoxOff = "",
         RadioOn = "", RadioOff = "", Flask = "", Clipboard = "", Dot = "",
-        Lifebuoy = "", Disc = "", Steps = "", ArrowRight = "";
+        Close = "\uE711", Lifebuoy = "", Disc = "", Steps = "", ArrowRight = "";
 }
 
 /// <summary>Small view builders, one per SwiftUI component in the Mac app.</summary>
@@ -252,7 +264,7 @@ static class Ui
         dock.Children.Add(box);
         return new Border
         {
-            Background = Theme.Solid(Color.FromRgb(0xFA, 0xFA, 0xFA)),
+            Background = Theme.Solid(Color.FromArgb(90, 0, 0, 0)),
             BorderBrush = Theme.Separator,
             BorderThickness = new Thickness(1),
             CornerRadius = new CornerRadius(6),
@@ -314,7 +326,7 @@ static class Ui
 
     public static Button Btn(string text, Action action, string style = "BaseButton", string? glyph = null, string? tip = null)
     {
-        var fg = style is "PrimaryButton" or "DangerButton" ? Brushes.White : style == "LinkButton" ? Theme.Accent : Theme.Primary;
+        var fg = style is "PrimaryButton" or "DangerButton" ? Brushes.Black : style == "LinkButton" ? Theme.Accent : Theme.Primary;
         object content = glyph == null
             ? text
             : H(6, Icon(glyph, 13, fg), T(text, 13, style is "PrimaryButton" or "DangerButton" ? FontWeights.SemiBold : FontWeights.Normal, fg, wrap: false));

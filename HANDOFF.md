@@ -1,4 +1,18 @@
-# Handoff, December 18, 2026
+# Handoff, December 19, 2026
+
+## Windows window rebuilt (December 19)
+- The user found the Windows look poor, so its window now matches the Mac workbench: boards drawn from the
+  same measured layouts (`Windows/src/StickFlash.Core/BoardLayout.cs`, generated from `BoardLayout.swift`),
+  the stick dock with plug, mode switch, notes and Erase and Write / Save ISO, the details sheet, and the
+  writing, ready, formatted and failed screens. The old sidebar window and Make Stick wizard are removed.
+  The Format, Settings and catalog windows use the same dark colors.
+- Done in a cloud session from the GitHub repo (amgarcia2235/StickFlash). It compiles on Linux with no errors or
+  warnings; 77 Windows core tests pass (27 new: layouts and the steps parser). Wine crashed in that
+  container, so **no one has seen the new window yet**. Test build: `StickFlash-Windows-workbench.zip`
+  (self-contained, no .NET install needed), sent in chat.
+- Next exact step: run it on the Windows PC and fix whatever looks or works wrong, from screenshots.
+
+# Earlier handoff, December 18, 2026
 
 The Mac work is finished; nothing is scheduled. Only the Windows PC results and a real server boot are open.
 Not a git repo. All files are in a finished state; nothing is half-written.

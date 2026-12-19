@@ -17,15 +17,22 @@ sealed class FormatWindow : Window
     ImageKind? _image;
     string? _imageProblem;
 
-    public FormatWindow(LibraryModel model)
+    /// <param name="disk">The drive in the stick's plug, picked as soon as the list shows it.</param>
+    public FormatWindow(LibraryModel model, string? disk = null)
     {
         M = model;
+        S.Changed += () =>
+        {
+            if (disk != null && S.DiskID == null && !S.IsWriting && S.DiskList.Any(d => d.Identifier == disk)) S.SelectDisk(disk);
+            disk = null;
+        };
         Title = "Format a USB Stick";
         Width = 660;
         Height = 700;
         ResizeMode = ResizeMode.NoResize;
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
         Background = Theme.WindowBg;
+        Foreground = Theme.Primary;
         FontFamily = Theme.Body;
         ShowInTaskbar = false;
         S.Changed += () => Dispatcher.InvokeAsync(Render, DispatcherPriority.Background);

@@ -20,6 +20,7 @@ sealed class CatalogEditorWindow : Window
         MinHeight = 600;
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
         Background = Theme.WindowBg;
+        Foreground = Theme.Primary;
         FontFamily = Theme.Body;
         ShowInTaskbar = false;
 

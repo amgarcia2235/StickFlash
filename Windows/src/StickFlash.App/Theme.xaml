@@ -3,12 +3,13 @@
 
     <!-- Buttons: rounded, flat, with hover/pressed/disabled states. -->
     <Style x:Key="BaseButton" TargetType="Button">
-        <Setter Property="Foreground" Value="#1B1B1B" />
-        <Setter Property="Background" Value="#FDFDFD" />
-        <Setter Property="BorderBrush" Value="#D1D1D1" />
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="Background" Value="#29FFFFFF" />
+        <Setter Property="BorderBrush" Value="Transparent" />
         <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="Padding" Value="12,5" />
+        <Setter Property="Padding" Value="14,7" />
         <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
         <Setter Property="FocusVisualStyle" Value="{x:Null}" />
@@ -17,24 +18,25 @@
                 <ControlTemplate TargetType="Button">
                     <Grid>
                         <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="5" />
-                        <Border x:Name="Hover" Background="#000000" Opacity="0" CornerRadius="5" />
+                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="7" />
+                        <Border x:Name="Hover" Background="#FFFFFF" Opacity="0" CornerRadius="7" />
                         <ContentPresenter x:Name="Content" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True"
                                           HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                                           VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Hover" Property="Opacity" Value="0.05" />
+                            <Setter TargetName="Hover" Property="Opacity" Value="0.08" />
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
-                            <Setter TargetName="Hover" Property="Opacity" Value="0.12" />
+                            <Setter TargetName="Hover" Property="Opacity" Value="0.16" />
                         </Trigger>
                         <Trigger Property="IsKeyboardFocused" Value="True">
-                            <Setter TargetName="Bd" Property="BorderBrush" Value="#0067C0" />
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="#FFCC33" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
-                            <Setter Property="Opacity" Value="0.45" />
+                            <Setter TargetName="Bd" Property="Background" Value="#0FFFFFFF" />
+                            <Setter Property="Foreground" Value="#6BFFFFFF" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -47,25 +49,44 @@
     <Style TargetType="Button" BasedOn="{StaticResource BaseButton}" />
 
     <Style x:Key="PrimaryButton" TargetType="Button" BasedOn="{StaticResource BaseButton}">
-        <Setter Property="Foreground" Value="White" />
-        <Setter Property="Background" Value="#0067C0" />
-        <Setter Property="BorderBrush" Value="#005BA8" />
-        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="Black" />
+        <Setter Property="Background" Value="#FFCC33" />
+        <Setter Property="BorderBrush" Value="Transparent" />
     </Style>
 
     <Style x:Key="DangerButton" TargetType="Button" BasedOn="{StaticResource BaseButton}">
-        <Setter Property="Foreground" Value="White" />
-        <Setter Property="Background" Value="#C42B1C" />
-        <Setter Property="BorderBrush" Value="#A82315" />
-        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="Black" />
+        <Setter Property="Background" Value="#FF7A6B" />
+        <Setter Property="BorderBrush" Value="Transparent" />
     </Style>
 
     <Style x:Key="FlatButton" TargetType="Button" BasedOn="{StaticResource BaseButton}">
+        <Setter Property="FontWeight" Value="Normal" />
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderBrush" Value="Transparent" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="Padding" Value="0" />
         <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid Background="Transparent">
+                        <ContentPresenter x:Name="Content" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True"
+                                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                        <Border x:Name="Ring" BorderBrush="#FFCC33" BorderThickness="2" CornerRadius="6" Margin="-3" Visibility="Collapsed" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Content" Property="Opacity" Value="0.7" />
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="Ring" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
     </Style>
 
     <Style x:Key="LinkButton" TargetType="Button" BasedOn="{StaticResource BaseButton}">
@@ -73,19 +94,37 @@
         <Setter Property="BorderBrush" Value="Transparent" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="Padding" Value="2,0" />
-        <Setter Property="Foreground" Value="#0067C0" />
+        <Setter Property="Foreground" Value="#FFCC33" />
     </Style>
 
     <Style TargetType="TextBox">
         <Setter Property="Padding" Value="6,4" />
-        <Setter Property="BorderBrush" Value="#C8C8C8" />
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="Background" Value="#1FFFFFFF" />
+        <Setter Property="CaretBrush" Value="White" />
+        <Setter Property="SelectionBrush" Value="#FFCC33" />
+        <Setter Property="BorderBrush" Value="#47FFFFFF" />
         <Setter Property="FontSize" Value="13" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
     </Style>
 
+    <!-- Drop-downs keep the light Windows look, so their text stays dark whatever the window says. -->
     <Style TargetType="ComboBox">
         <Setter Property="Padding" Value="6,4" />
         <Setter Property="FontSize" Value="13" />
+        <Setter Property="Foreground" Value="Black" />
+    </Style>
+
+    <Style TargetType="ComboBoxItem">
+        <Setter Property="Foreground" Value="Black" />
+    </Style>
+
+    <Style TargetType="CheckBox">
+        <Setter Property="Foreground" Value="White" />
+    </Style>
+
+    <Style TargetType="ContextMenu">
+        <Setter Property="Foreground" Value="Black" />
     </Style>
 
     <Style TargetType="ToolTip">
