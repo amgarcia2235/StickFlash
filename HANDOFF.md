@@ -1,16 +1,14 @@
 # Handoff, December 19, 2026
 
-## Windows window rebuilt (December 19)
-- The user found the Windows look poor, so its window now matches the Mac workbench: boards drawn from the
-  same measured layouts (`Windows/src/StickFlash.Core/BoardLayout.cs`, generated from `BoardLayout.swift`),
-  the stick dock with plug, mode switch, notes and Erase and Write / Save ISO, the details sheet, and the
-  writing, ready, formatted and failed screens. The old sidebar window and Make Stick wizard are removed.
-  The Format, Settings and catalog windows use the same dark colors.
-- Done in a cloud session from the GitHub repo (amgarcia2235/StickFlash). It compiles on Linux with no errors or
-  warnings; 77 Windows core tests pass (27 new: layouts and the steps parser). Wine crashed in that
-  container, so **no one has seen the new window yet**. Test build: `StickFlash-Windows-workbench.zip`
-  (self-contained, no .NET install needed), sent in chat.
-- Next exact step: run it on the Windows PC and fix whatever looks or works wrong, from screenshots.
+## Windows window: Rufus style (December 19)
+- The user disliked the old Windows look, then the workbench copy ("looks ass"), and asked for Rufus style.
+  The Windows app is now one Rufus-like form (`Windows/src/StickFlash.App/MainWindow.cs`): Device, Boot selection
+  (firmware menu / single / auto-flash, iKVM ISO, FreeDOS, UEFI shell, image, non bootable), a board checklist with
+  versions, partition scheme, target system, label, file system, status bar, START/CLOSE. Board details and the
+  finished steps open in `Dialogs.cs`. The Format window is folded in. Light standard Windows controls.
+- Built on Linux with no errors or warnings; 77 Windows core tests pass. Wine crashes in the cloud container,
+  so **no one has seen the window yet**. Test build: `StickFlash-Windows-rufus.zip` (self-contained), sent in chat.
+- Next exact step: the user runs it on the Windows PC; fix from screenshots.
 
 # Earlier handoff, December 18, 2026
 

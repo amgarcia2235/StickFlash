@@ -42,7 +42,7 @@ sealed class SettingsWindow : Window
             Ui.Row(new UIElement[] { Ui.T("Status", 13, wrap: false) }, new UIElement[]
             {
                 exists ? Ui.H(6, Ui.Icon(G.Seal, 14, Theme.Green), Ui.T("Ready", 13, fg: Theme.Green, wrap: false))
-                       : Ui.H(6, Ui.Icon(G.Warning, 14, Theme.Orange), Ui.T("Not built yet: set it up next to the stick", 13, fg: Theme.Orange, wrap: false)),
+                       : Ui.H(6, Ui.Icon(G.Warning, 14, Theme.Orange), Ui.T("Not built yet: START sets it up", 13, fg: Theme.Orange, wrap: false)),
             }),
         };
         if (exists)
@@ -58,7 +58,7 @@ sealed class SettingsWindow : Window
                 {
                     _main.Session.ForgetTemplate();
                     Render();
-                }, tip: "The stick at the bottom of the window then offers to build it again from the NY1 image."),
+                }, tip: "START then offers to build it again from the NY1 image."),
             }));
         }
 

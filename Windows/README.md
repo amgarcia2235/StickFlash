@@ -39,17 +39,25 @@ The template is the same file on both systems: you can copy the Mac's `template.
 
 ## The window
 
-The same workbench as the Mac app: every board is drawn from its real layout on an anti-static mat,
-and the USB stick sits at the bottom. Type part of a board's name, then press Enter (or click the board, or
-drag it onto the stick) to put it on the stick. The stick's switch picks Menu, Single board, Auto-flash or
-iKVM ISO; its plug shows the drive that's plugged in, with Format… for erasing it. The "i" (or "!") in a
-board's corner opens its details.
+One plain window in the style of Rufus, with standard Windows controls:
+
+- **Drive Properties.** *Device* is the USB stick (internal disks are never listed). *Boot selection* is what
+  START makes: a firmware stick (menu, single board or auto-flash), an iKVM ISO file, FreeDOS, a UEFI shell,
+  a disk or ISO image (SELECT), or a non-bootable stick. For firmware sticks and ISOs, tick the boards in the
+  list; a board with more than one BIOS has a version drop-down. *Partition scheme* and *Target system* follow
+  from the choice.
+- **Format Options.** Volume label and file system, for FreeDOS, the UEFI shell, images and non-bootable sticks.
+  Firmware sticks always come from the boot template (MBR, FAT32).
+- **Status.** READY when START can run, or what's missing. The link next to the buttons lists the plan's notes,
+  or what stops the stick in red. Under the bar: choose the firmware folder, about the board (how it flashes and
+  the steps at the server), edit its stickflash.json, and settings.
+- START asks before erasing, as Rufus does. When it's done, a window shows the steps at the server, ready to copy.
+  The first START sets up the boot template from the NY1 image.
 
 ## Keyboard
 
-Ctrl+F find a board · Enter put the first match on the stick · Esc clear the search or close details ·
-Ctrl+D put the open board on the stick or take it off · Ctrl+Enter erase and write (or save the ISO) ·
-Ctrl+O choose library · Ctrl+R rescan · Ctrl+E edit the open board's details · Ctrl+, settings.
+F5 or Ctrl+R rescan · Ctrl+O choose the firmware folder · Ctrl+F search boards · Ctrl+I about the board ·
+Ctrl+E edit its stickflash.json · Ctrl+, settings. Double-click a board for its details.
 
 ## How the Windows parts work
 
@@ -79,8 +87,8 @@ initialize it), then turn on Settings → Testing → "Show disk images as stick
   stick comes out byte for byte the same as the Mac app's (a test checks it). ISOs made by this code for 24 packages were booted in
   the Mac's emulator up to the flash tool; X9SCM-F and MC13-LE3 are refused on purpose. Saving an ISO needs no administrator rights.
   The windows, writing to a real stick, exFAT, NTFS and copying a CD-only ISO have not been tried on a Windows PC yet.
-- December 19, 2026: the window was rebuilt to match the Mac app's workbench (board drawings from the same
-  measured layouts, the stick dock, the details sheet and the finished screens). The old sidebar window and the
-  separate Make Stick window are gone. It compiles with no errors or warnings (on Linux, with the Windows
-  targeting pack) and the core tests pass; the window itself has not been seen on a Windows PC yet.
+- December 19, 2026: the window became a single Rufus-style form (Format is part of it now). The old sidebar
+  window, the Make Stick and Format windows, and a short-lived copy of the Mac workbench are gone. It compiles
+  with no errors or warnings (on Linux, with the Windows targeting pack) and the core tests pass; the window
+  itself has not been seen on a Windows PC yet.
 - Not ported: the Mac app's emulator test, BMC updates on the stick, and the Mac-only `--export-iconset` build helper (the Windows icon is drawn at runtime).
